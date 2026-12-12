@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "name": "Sample food list",
+  "items": [
+    {
+      "id": "sunrise-diner",
+      "name": "Sunrise Diner",
+      "cuisine": "American",
+      "meals": ["breakfast", "lunch"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["pancakes", "brunch"]
+    },
+    {
+      "id": "golden-bagel",
+      "name": "Golden Bagel Co.",
+      "cuisine": "Bakery",
+      "meals": ["breakfast"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "fastFood": true,
+      "price": 1,
+      "tags": ["bagels", "coffee", "quick"]
+    },
+    {
+      "id": "morning-dim-sum",
+      "name": "Jade Garden Dim Sum",
+      "cuisine": "Chinese",
+      "meals": ["breakfast", "lunch"],
+      "days": ["sat", "sun"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["dim sum", "weekend"]
+    },
+    {
+      "id": "taipei-breakfast-bar",
+      "name": "Taipei Breakfast Bar",
+      "cuisine": "Taiwanese",
+      "meals": ["breakfast"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 1,
+      "tags": ["soy milk", "egg crepe"]
+    },
+    {
+      "id": "burger-blast",
+      "name": "Burger Blast",
+      "cuisine": "American",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": true,
+      "price": 1,
+      "tags": ["burgers", "fries", "drive-thru"]
+    },
+    {
+      "id": "cluck-shack",
+      "name": "Cluck Shack",
+      "cuisine": "American",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "fastFood": true,
+      "price": 1,
+      "tags": ["fried chicken"]
+    },
+    {
+      "id": "taco-loco",
+      "name": "Taco Loco",
+      "cuisine": "Mexican",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": true,
+      "price": 1,
+      "tags": ["tacos", "burritos"]
+    },
+    {
+      "id": "pho-real",
+      "name": "Pho Real",
+      "cuisine": "Vietnamese",
+      "meals": ["lunch", "dinner"],
+      "days": ["tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["noodle soup", "banh mi"]
+    },
+    {
+      "id": "green-bowl",
+      "name": "Green Bowl",
+      "cuisine": "Healthy",
+      "meals": ["lunch"],
+      "days": ["mon", "tue", "wed", "thu", "fri"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["salad", "vegetarian", "vegan options"]
+    },
+    {
+      "id": "sub-station",
+      "name": "Sub Station",
+      "cuisine": "Sandwiches",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": true,
+      "price": 1,
+      "tags": ["subs", "quick"]
+    },
+    {
+      "id": "bento-box",
+      "name": "Bento Box Express",
+      "cuisine": "Japanese",
+      "meals": ["lunch"],
+      "days": ["mon", "tue", "wed", "thu", "fri"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["bento", "teriyaki"]
+    },
+    {
+      "id": "curry-house",
+      "name": "Spice Route Curry House",
+      "cuisine": "Indian",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["curry", "naan", "vegetarian options"]
+    },
+    {
+      "id": "mama-mia",
+      "name": "Mama Mia Trattoria",
+      "cuisine": "Italian",
+      "meals": ["dinner"],
+      "days": ["tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 3,
+      "tags": ["pasta", "date night"]
+    },
+    {
+      "id": "slice-heaven",
+      "name": "Slice Heaven Pizza",
+      "cuisine": "Italian",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": true,
+      "price": 1,
+      "tags": ["pizza", "delivery"]
+    },
+    {
+      "id": "seoul-grill",
+      "name": "Seoul Grill BBQ",
+      "cuisine": "Korean",
+      "meals": ["dinner"],
+      "days": ["wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 3,
+      "tags": ["bbq", "group friendly"]
+    },
+    {
+      "id": "sakura-sushi",
+      "name": "Sakura Sushi",
+      "cuisine": "Japanese",
+      "meals": ["lunch", "dinner"],
+      "days": ["tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 3,
+      "tags": ["sushi", "sashimi"]
+    },
+    {
+      "id": "hot-pot-palace",
+      "name": "Hot Pot Palace",
+      "cuisine": "Chinese",
+      "meals": ["dinner"],
+      "days": ["thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 3,
+      "tags": ["hot pot", "group friendly"]
+    },
+    {
+      "id": "bangkok-street",
+      "name": "Bangkok Street Kitchen",
+      "cuisine": "Thai",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["pad thai", "spicy"]
+    },
+    {
+      "id": "olive-tree",
+      "name": "Olive Tree Mediterranean",
+      "cuisine": "Mediterranean",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["gyro", "falafel", "vegetarian options"]
+    },
+    {
+      "id": "smokehouse-89",
+      "name": "Smokehouse 89",
+      "cuisine": "BBQ",
+      "meals": ["dinner"],
+      "days": ["fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 3,
+      "tags": ["brisket", "ribs"]
+    },
+    {
+      "id": "noodle-lab",
+      "name": "Noodle Lab",
+      "cuisine": "Taiwanese",
+      "meals": ["lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 2,
+      "tags": ["beef noodle soup", "dumplings"]
+    },
+    {
+      "id": "home-cooking",
+      "name": "Cook at home",
+      "cuisine": "Home",
+      "meals": ["breakfast", "lunch", "dinner"],
+      "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "fastFood": false,
+      "price": 1,
+      "tags": ["budget"]
+    }
+  ]
+}

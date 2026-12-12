@@ -1,0 +1,40 @@
+# FoodPicker
+
+Pick a day and a meal, get a random place to eat. React + Vite + Tailwind CSS. See [PRD.md](PRD.md).
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # Vitest + React Testing Library
+npm run build    # static site in dist/
+```
+
+## Food lists
+
+The app starts with `data/restaurants.sample.json`. Replace it from the UI:
+
+| Source | How |
+|---|---|
+| **JSON file** | "Import JSON". Checked against the schema (PRD §6); errors list the exact field. Max 1 MB / 1000 items. |
+| **Remote URL / database** | "Load URL" accepts any http(s) endpoint that returns the same JSON (a Supabase REST view, a Firebase function, your own API). It must allow CORS. |
+| **Nearby restaurants** | "Find nearby" uses your location and the Google Places proxy below. |
+
+The active list is remembered in `localStorage`. "Export JSON" downloads it, and "Reset to sample" restores the bundled list.
+
+## Nearby search setup (Google Places)
+
+The Google API key must never be in the browser, so the app calls a small serverless function, `api/places.js`.
+
+1. Enable **Places API (New)** in Google Cloud and create an API key. Restrict it to that API.
+2. Deploy to Vercel (it picks up `api/` automatically) and set the env var `GOOGLE_MAPS_API_KEY`.
+3. Locally, run `vercel dev` instead of `npm run dev` so `/api/places` exists. Or set `VITE_PLACES_PROXY_URL` (see `.env.example`) to a deployed proxy.
+
+Notes:
+- Requesting opening hours puts the call in a higher Places pricing tier. Remove `places.regularOpeningHours` from `FIELD_MASK` in `api/places.js` to avoid that (nearby places then count as open for every meal and day).
+- Meals and days are inferred from opening hours (breakfast 06:00–10:30, lunch 10:30–16:00, dinner 16:00–22:00, at least 30 min of overlap). Because a list item has separate `meals` and `days`, this is an approximation.
+- "Fast food" comes from Google's `fast_food_restaurant` type.
+- This code is covered by unit tests with mocked responses. It has **not** been run against the live Google API.
+
+## Adding a new source
+
+Write a function that returns `{ id, label, load }`, where `load()` resolves to a valid food list or throws a `SourceError`. See `src/sources/`. The UI needs no changes beyond a button.

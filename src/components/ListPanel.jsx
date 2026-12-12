@@ -1,0 +1,88 @@
+import { useRef, useState } from 'react';
+
+const btn =
+  'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200';
+
+/**
+ * Shows the active list and lets the user swap it: file import, remote URL, nearby search, export, reset.
+ * @param {{
+ *   list: import('../domain/constants').FoodList, isSample: boolean, loading: boolean, errors: string[],
+ *   onFile: (file: File) => void, onUrl: (url: string) => void, onNearby: () => void,
+ *   onExport: () => void, onReset: () => void,
+ * }} props
+ */
+export default function ListPanel({ list, isSample, loading, errors, onFile, onUrl, onNearby, onExport, onReset }) {
+  const fileRef = useRef(null);
+  const [url, setUrl] = useState('');
+
+  return (
+    <section aria-label="Food list" className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+      <p className="text-sm" data-testid="list-summary">
+        <span className="font-semibold">{list.name ?? 'Untitled list'}</span>
+        <span className="text-slate-500 dark:text-slate-400">
+          {' '}· {list.items.length} options{isSample ? ' (sample)' : ''}
+        </span>
+      </p>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" className={btn} disabled={loading} onClick={() => fileRef.current?.click()}>
+          Import JSON
+        </button>
+        <button type="button" className={btn} disabled={loading} onClick={onExport}>
+          Export JSON
+        </button>
+        <button type="button" className={btn} disabled={loading} onClick={onNearby}>
+          Find nearby
+        </button>
+        <button type="button" className={btn} disabled={loading || isSample} onClick={onReset}>
+          Reset to sample
+        </button>
+      </div>
+
+      <input
+        ref={fileRef}
+        type="file"
+        accept="application/json,.json"
+        aria-label="Import JSON file"
+        className="sr-only"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) onFile(file);
+          e.target.value = ''; // allow re-importing the same file
+        }}
+      />
+
+      <form
+        className="flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (url.trim()) onUrl(url.trim());
+        }}
+      >
+        <input
+          type="url"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="https://example.com/list.json"
+          aria-label="List URL"
+          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
+        />
+        <button type="submit" className={btn} disabled={loading || !url.trim()}>
+          Load URL
+        </button>
+      </form>
+
+      {loading && <p role="status" className="text-sm text-slate-500">Loading…</p>}
+      {errors.length > 0 && (
+        <div role="alert" className="rounded-lg bg-red-100 p-3 text-sm text-red-900 dark:bg-red-900/30 dark:text-red-200">
+          <p className="font-semibold">Couldn't load that list. Your current list is unchanged.</p>
+          <ul className="mt-1 list-disc pl-5">
+            {errors.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
