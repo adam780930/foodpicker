@@ -5,6 +5,7 @@ import ListBuilder from './components/ListBuilder';
 import ListPanel from './components/ListPanel';
 import OptionGroup from './components/OptionGroup';
 import ResultCard from './components/ResultCard';
+import ThemeSwitch from './components/ThemeSwitch';
 import { dayFromDate, mealFromDate } from './domain/defaults';
 import { downloadList } from './domain/exportList';
 import { filterOptions } from './domain/filter';
@@ -12,6 +13,7 @@ import { CLOSING_SOON_MINUTES } from './domain/hours';
 import { pickPreferred } from './domain/pick';
 import { useFoodList } from './hooks/useFoodList';
 import { useHistory } from './hooks/useHistory';
+import { useTheme } from './hooks/useTheme';
 import { createFileSource } from './sources/fileSource';
 import { createNearbySource } from './sources/nearbySource';
 import { createRemoteSource } from './sources/remoteSource';
@@ -54,6 +56,7 @@ export default function App() {
   const { list, isSample, loading, errors, loadFrom, reset: resetList } = useFoodList();
   const { history, add: addHistory, clear: clearHistory } = useHistory();
 
+  const [theme, setTheme] = useTheme();
   const [view, setView] = useState('pick');
   const [openNowOnly, setOpenNowOnly] = useState(true);
   const [now, setNow] = useState(() => new Date());
@@ -159,7 +162,10 @@ export default function App() {
     <main className="min-h-screen bg-orange-50 px-4 py-8 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
       <div className="mx-auto flex w-full max-w-md flex-col gap-6">
         <header>
-          <h1 className="text-3xl font-extrabold tracking-tight">What to eat?!</h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-3xl font-extrabold tracking-tight">What to eat?!</h1>
+            <ThemeSwitch value={theme} onChange={setTheme} />
+          </div>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Pick a day and a meal, and we'll choose for you.
           </p>

@@ -3,6 +3,7 @@ import { parseFoodList } from './schema';
 const LIST_KEY = 'foodpicker.list.v1';
 const DRAFT_KEY = 'foodpicker.draft.v1';
 const SEARCH_KEY = 'foodpicker.search.v1';
+const THEME_KEY = 'foodpicker.theme.v1';
 const HISTORY_KEY = 'foodpicker.history.v1';
 export const HISTORY_LIMIT = 10;
 
@@ -54,6 +55,14 @@ export function loadSearch() {
   }
 }
 export const saveSearch = (search) => write(SEARCH_KEY, JSON.stringify(search));
+
+export const THEMES = ['system', 'light', 'dark'];
+/** @returns {'system'|'light'|'dark'} */
+export function loadTheme() {
+  const theme = read(THEME_KEY);
+  return THEMES.includes(theme) ? theme : 'system';
+}
+export const saveTheme = (theme) => write(THEME_KEY, theme);
 
 /** @returns {import('./constants').HistoryEntry[]} */
 export function loadHistory() {

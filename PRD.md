@@ -108,7 +108,10 @@ Every candidate has the same chance of being picked. (Weighted picks are P2.)
   - The loaded list is named after the matched address, so a wrong match is visible. An area that can't be found shows an error and keeps the current list.
   - The last area and range are remembered. A search returns at most 20 places.
 
-### 5.8 Future (P2)
+### 5.8 Theme (P1)
+- **FR-24** A three-way theme switch: **System** (default, follows the device and its changes), **Light** and **Dark**. The choice is remembered and applied before the first paint.
+
+### 5.9 Future (P2)
 - **FR-18** Weekly planner: generate a pick for every day and meal at once.
 - **FR-19** **Database source** (for example Supabase or Firebase) to sync lists across devices.
 - **FR-20** **Google Maps source**: use the user's location and the Places API (Nearby Search) to build a temporary list. Places API types map to `cuisine`, `price_level` maps to `price`, and opening hours map to `days`. The API key must go through a serverless proxy, never into the client bundle.

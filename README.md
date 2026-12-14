@@ -25,6 +25,8 @@ The active list is remembered in `localStorage`. "Export JSON" downloads it, and
 
 **Build a list** is a separate tab for adding restaurants by hand and exporting them as JSON. To pick from that list, import the exported file.
 
+**Theme**: the icon switch at the top right chooses System (follows your device, the default), Light or Dark, and is remembered.
+
 ## Nearby search setup (Google Places)
 
 The Google API key must never be in the browser, so the app calls a small serverless function, `api/places.js`.

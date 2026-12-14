@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+/* Dark styles follow data-theme (set by the theme switch) instead of the OS setting directly. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* color-scheme makes native controls (dropdowns, time pickers, scrollbars) match. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* The page behind <main> shows when over-scrolling, so give it the same colour. */
+html {
+  @apply bg-orange-50 dark:bg-slate-900;
+}
