@@ -27,6 +27,8 @@ The active list is remembered in `localStorage`. "Export JSON" downloads it, and
 
 **Theme**: the icon switch at the top right chooses System (follows your device, the default), Light or Dark, and is remembered.
 
+Click the active list's name to see everything in it and download it as JSON.
+
 ## Nearby search setup (Google Places)
 
 The Google API key must never be in the browser, so the app calls a small serverless function, `api/places.js`.

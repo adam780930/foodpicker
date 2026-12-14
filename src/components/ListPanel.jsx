@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { loadSearch, saveSearch } from '../domain/storage';
 import { RANGE_MILES } from '../sources/nearbySource';
+import ListModal from './ListModal';
 
 const btn =
   'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200';
@@ -15,6 +16,7 @@ const btn =
  */
 export default function ListPanel({ list, isSample, loading, errors, onFile, onUrl, onNearby, onExport, onReset }) {
   const fileRef = useRef(null);
+  const [showItems, setShowItems] = useState(false);
   const [url, setUrl] = useState('');
   const [search, setSearch] = useState(() => {
     const { area, miles } = loadSearch();
@@ -29,11 +31,19 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
   return (
     <section aria-label="Food list" className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-stone-700 dark:bg-stone-900/60">
       <p className="text-sm" data-testid="list-summary">
-        <span className="font-semibold">{list.name ?? 'Untitled list'}</span>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setShowItems(true)}
+          className="cursor-pointer text-left font-semibold hover:text-orange-600 focus-visible:outline-2 focus-visible:outline-orange-600"
+        >
+          {list.name ?? 'Untitled list'}
+        </button>
         <span className="text-slate-500 dark:text-stone-400">
           {' '}· {list.items.length} options{isSample ? ' (sample)' : ''}
         </span>
       </p>
+      {showItems && <ListModal list={list} onClose={() => setShowItems(false)} />}
 
       <div className="grid grid-cols-2 gap-2">
         <button type="button" className={btn} disabled={loading} onClick={() => fileRef.current?.click()}>
