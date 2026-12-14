@@ -3,7 +3,7 @@ import { loadSearch, saveSearch } from '../domain/storage';
 import { RANGE_MILES } from '../sources/nearbySource';
 
 const btn =
-  'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200';
+  'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200';
 
 /**
  * Shows the active list and lets the user swap it: file import, remote URL, nearby search, export, reset.
@@ -27,10 +27,10 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
   };
 
   return (
-    <section aria-label="Food list" className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+    <section aria-label="Food list" className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-stone-700 dark:bg-stone-900/60">
       <p className="text-sm" data-testid="list-summary">
         <span className="font-semibold">{list.name ?? 'Untitled list'}</span>
-        <span className="text-slate-500 dark:text-slate-400">
+        <span className="text-slate-500 dark:text-stone-400">
           {' '}· {list.items.length} options{isSample ? ' (sample)' : ''}
         </span>
       </p>
@@ -62,14 +62,14 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
           onChange={(e) => updateSearch({ area: e.target.value })}
           placeholder="Address or place (blank = my location)"
           aria-label="Search area"
-          className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
+          className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-stone-600 dark:bg-stone-900"
         />
         <div className="flex gap-2">
           <select
             value={search.miles}
             onChange={(e) => updateSearch({ miles: Number(e.target.value) })}
             aria-label="Search range"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-stone-600 dark:bg-stone-900"
           >
             {RANGE_MILES.map((m) => (
               <option key={m} value={m}>
@@ -109,7 +109,7 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
           onChange={(e) => setUrl(e.target.value)}
           placeholder="https://example.com/list.json"
           aria-label="List URL"
-          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
+          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-stone-600 dark:bg-stone-900"
         />
         <button type="submit" className={btn} disabled={loading || !url.trim()}>
           Load URL

@@ -159,14 +159,14 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen bg-orange-50 px-4 py-8 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+    <main className="min-h-screen bg-orange-50 px-4 py-8 text-slate-900 dark:bg-stone-950 dark:text-stone-100">
       <div className="mx-auto flex w-full max-w-md flex-col gap-6">
         <header>
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-3xl font-extrabold tracking-tight">What to eat?!</h1>
             <ThemeSwitch value={theme} onChange={setTheme} />
           </div>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-600 dark:text-stone-400">
             Pick a day and a meal, and we'll choose for you.
           </p>
         </header>
@@ -181,7 +181,7 @@ export default function App() {
               className={`rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-orange-600 ${
                 view === v.value
                   ? 'border-orange-500 bg-orange-500 text-white'
-                  : 'border-slate-300 bg-white text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'
+                  : 'border-slate-300 bg-white text-slate-700 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200'
               }`}
             >
               {v.label}
@@ -218,7 +218,7 @@ export default function App() {
               <span>
                 Open now only
                 {openNowOnly && !isCurrent(now) && (
-                  <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">
+                  <span className="block text-xs font-normal text-slate-500 dark:text-stone-400">
                     Not applied: you're planning for another day or meal
                   </span>
                 )}
@@ -240,7 +240,7 @@ export default function App() {
             type="button"
             onClick={pick}
             disabled={candidates.length === 0 || Boolean(spin)}
-            className="rounded-xl bg-orange-500 px-4 py-3 text-lg font-bold text-white shadow transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:bg-slate-300 dark:disabled:bg-slate-700"
+            className="rounded-xl bg-orange-500 px-4 py-3 text-lg font-bold text-white shadow transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:bg-slate-300 dark:disabled:bg-stone-800"
           >
             {result ? 'Re-roll' : 'Pick for me'}
           </button>

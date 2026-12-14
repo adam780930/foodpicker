@@ -13,5 +13,5 @@
 
 /* The page behind <main> shows when over-scrolling, so give it the same colour. */
 html {
-  @apply bg-orange-50 dark:bg-slate-900;
+  @apply bg-orange-50 dark:bg-stone-950;
 }

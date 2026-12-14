@@ -6,16 +6,16 @@ export default function HistoryList({ history, onClear }) {
   return (
     <section aria-label="Recent picks">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Recent picks</h2>
-        <button type="button" onClick={onClear} className="text-xs text-slate-500 underline hover:text-slate-700 dark:text-slate-400">
+        <h2 className="text-sm font-semibold text-slate-700 dark:text-stone-300">Recent picks</h2>
+        <button type="button" onClick={onClear} className="text-xs text-slate-500 underline hover:text-slate-700 dark:text-stone-400">
           Clear
         </button>
       </div>
-      <ol className="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white text-sm dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-800">
+      <ol className="mt-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white text-sm dark:divide-stone-700 dark:border-stone-700 dark:bg-stone-900">
         {history.map((h) => (
           <li key={h.at + h.id} className="flex justify-between px-3 py-2">
             <span className="font-medium">{h.name}</span>
-            <span className="text-slate-500 dark:text-slate-400">
+            <span className="text-slate-500 dark:text-stone-400">
               {DAY_LABEL[h.day]} · {h.meal}
             </span>
           </li>

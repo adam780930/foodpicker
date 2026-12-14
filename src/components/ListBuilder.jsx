@@ -6,10 +6,10 @@ import { MAX_ITEMS, parseFoodList } from '../domain/schema';
 import { loadDraft, saveDraft } from '../domain/storage';
 
 const btn =
-  'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200';
+  'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200';
 const field =
-  'w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal dark:border-slate-600 dark:bg-slate-800';
-const panel = 'flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-800/60';
+  'w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal dark:border-stone-600 dark:bg-stone-900';
+const panel = 'flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-stone-700 dark:bg-stone-900/60';
 
 const capitalize = (s) => s[0].toUpperCase() + s.slice(1);
 
@@ -108,7 +108,7 @@ export default function ListBuilder() {
             <input type="time" className={field} value={form.close} onChange={onInput('close')} />
           </label>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500 dark:text-stone-400">
           Hours are optional and apply to every day ticked above.
         </p>
         <label className="text-sm font-semibold">
@@ -152,14 +152,14 @@ export default function ListBuilder() {
           />
         </label>
         {draft.items.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">No restaurants yet.</p>
+          <p className="text-sm text-slate-500 dark:text-stone-400">No restaurants yet.</p>
         ) : (
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-700">
+          <ul className="divide-y divide-slate-200 text-sm dark:divide-stone-700">
             {draft.items.map((item) => (
               <li key={item.id} className="flex items-center gap-2 py-2">
                 <span className="min-w-0 flex-1 break-words">
                   <span className="font-medium">{item.name}</span>
-                  <span className="block text-slate-500 dark:text-slate-400">{item.meals.join(', ')}</span>
+                  <span className="block text-slate-500 dark:text-stone-400">{item.meals.join(', ')}</span>
                 </span>
                 <button
                   type="button"

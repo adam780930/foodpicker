@@ -11,7 +11,7 @@
 export default function OptionGroup({ legend, options, value, onChange, columns = 'grid-cols-3' }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">{legend}</legend>
+      <legend className="mb-2 text-sm font-semibold text-slate-700 dark:text-stone-300">{legend}</legend>
       <div className={`grid gap-2 ${columns}`}>
         {options.map((o) => {
           const selected = o.value === value;
@@ -22,7 +22,7 @@ export default function OptionGroup({ legend, options, value, onChange, columns 
                 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-orange-500 has-[:focus-visible]:ring-offset-2
                 ${selected
                   ? 'border-orange-500 bg-orange-500 text-white'
-                  : 'border-slate-300 bg-white text-slate-700 hover:border-orange-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'}`}
+                  : 'border-slate-300 bg-white text-slate-700 hover:border-orange-400 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200'}`}
             >
               <input
                 type="radio"

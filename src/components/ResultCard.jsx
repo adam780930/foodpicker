@@ -13,15 +13,15 @@ export default function ResultCard({ result, attempted, spinName }) {
       aria-label="Result"
       aria-live="polite"
       aria-busy={Boolean(spinName)}
-      className="min-h-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+      className="min-h-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900"
     >
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">We are having:</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-stone-400">We are having:</h2>
       {spinName ? (
         <p aria-hidden="true" className="mt-2 text-3xl font-bold text-slate-400">{spinName}</p>
       ) : result ? (
         <div className="mt-2">
           <p className="text-3xl font-bold text-slate-900 dark:text-white">{result.name}</p>
-          <p className="mt-1 text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-slate-600 dark:text-stone-300">
             {[result.cuisine, dollars(result.price), result.fastFood ? 'Fast food' : null].filter(Boolean).join(' · ')}
           </p>
           {result.tags && result.tags.length > 0 && (

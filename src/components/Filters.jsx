@@ -16,8 +16,8 @@ const PRICE_OPTIONS = [
  */
 export default function Filters({ cuisines, selectedCuisines, onToggleCuisine, maxPrice, onMaxPrice, avoidRepeats, onAvoidRepeats }) {
   return (
-    <details className="rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-800/60">
-      <summary className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-300">More filters</summary>
+    <details className="rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-stone-700 dark:bg-stone-900/60">
+      <summary className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-stone-300">More filters</summary>
       <div className="mt-3 flex flex-col gap-4">
         <OptionGroup
           legend="Max price"
@@ -29,7 +29,7 @@ export default function Filters({ cuisines, selectedCuisines, onToggleCuisine, m
 
         {cuisines.length > 0 && (
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">Cuisine</legend>
+            <legend className="mb-2 text-sm font-semibold text-slate-700 dark:text-stone-300">Cuisine</legend>
             <div className="flex flex-wrap gap-2">
               {cuisines.map((c) => {
                 const on = selectedCuisines.includes(c);
@@ -39,7 +39,7 @@ export default function Filters({ cuisines, selectedCuisines, onToggleCuisine, m
                     className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-orange-500 ${
                       on
                         ? 'border-orange-500 bg-orange-500 text-white'
-                        : 'border-slate-300 bg-white text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'
+                        : 'border-slate-300 bg-white text-slate-700 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200'
                     }`}
                   >
                     <input type="checkbox" className="sr-only" checked={on} onChange={() => onToggleCuisine(c)} />
