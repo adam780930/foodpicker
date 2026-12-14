@@ -2,6 +2,9 @@ import { parseFoodList } from '../domain/schema';
 import { SourceError } from './errors';
 import { mapPlace } from './places';
 
+export const RANGE_MILES = [5, 10, 15, 20];
+export const milesToMeters = (miles) => Math.round(miles * 1609.344);
+
 export const DEFAULT_PROXY_URL = import.meta.env?.VITE_PLACES_PROXY_URL || '/api/places';
 
 function browserPosition() {
@@ -17,42 +20,58 @@ function browserPosition() {
 }
 
 /**
- * Nearby restaurants via a serverless proxy (the Google API key never reaches the browser).
- * @param {{ proxyUrl?: string, radius?: number, getPosition?: () => Promise<{lat:number,lng:number}>, fetchFn?: typeof fetch }} [options]
+ * Restaurants around the current location, or around `area` if given, via a serverless proxy
+ * (the Google API key never reaches the browser).
+ * @param {{ proxyUrl?: string, miles?: number, area?: string, getPosition?: () => Promise<{lat:number,lng:number}>, fetchFn?: typeof fetch }} [options]
  * @returns {import('../domain/constants').FoodSource}
  */
 export function createNearbySource({
   proxyUrl = DEFAULT_PROXY_URL,
-  radius = 1500,
+  miles = RANGE_MILES[0],
+  area = '',
   getPosition = browserPosition,
   fetchFn = (...a) => fetch(...a),
 } = {}) {
+  async function ask(params) {
+    let res;
+    try {
+      res = await fetchFn(`${proxyUrl}?${new URLSearchParams(params)}`);
+    } catch {
+      throw new SourceError('Could not reach the places proxy');
+    }
+    if (!res.ok) {
+      throw new SourceError(`Nearby search failed (${res.status}). Is the places proxy deployed? See README.`);
+    }
+    try {
+      return await res.json();
+    } catch {
+      throw new SourceError('The places proxy returned something unexpected');
+    }
+  }
+
   return {
     id: 'nearby',
     label: 'Nearby restaurants',
     async load() {
-      const { lat, lng } = await getPosition();
-      const query = new URLSearchParams({ lat: String(lat), lng: String(lng), radius: String(radius) });
-
-      let res;
-      try {
-        res = await fetchFn(`${proxyUrl}?${query}`);
-      } catch {
-        throw new SourceError('Could not reach the places proxy');
+      const text = area.trim();
+      let center;
+      if (text) {
+        center = (await ask({ q: text })).area;
+        if (!center) throw new SourceError(`Couldn't find "${text}". Try a fuller address or place name.`);
+      } else {
+        center = await getPosition();
       }
-      if (!res.ok) {
-        throw new SourceError(`Nearby search failed (${res.status}). Is the places proxy deployed? See README.`);
-      }
-      let body;
-      try {
-        body = await res.json();
-      } catch {
-        throw new SourceError('The places proxy returned something unexpected');
-      }
+      const body = await ask({
+        lat: String(center.lat),
+        lng: String(center.lng),
+        radius: String(milesToMeters(miles)),
+      });
 
       const items = (body.places ?? []).map(mapPlace).filter(Boolean);
-      if (items.length === 0) throw new SourceError('No restaurants found nearby');
-      const parsed = parseFoodList({ version: 1, name: 'Nearby restaurants', items });
+      if (items.length === 0) throw new SourceError(`No restaurants found within ${miles} miles`);
+      // Name the matched address, so a wrong match is easy to spot.
+      const name = text ? `Within ${miles} mi of ${center.label}` : 'Nearby restaurants';
+      const parsed = parseFoodList({ version: 1, name, items });
       if (!parsed.ok) throw new SourceError(parsed.errors);
       return parsed.data;
     },

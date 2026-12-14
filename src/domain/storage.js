@@ -1,6 +1,8 @@
 import { parseFoodList } from './schema';
 
 const LIST_KEY = 'foodpicker.list.v1';
+const DRAFT_KEY = 'foodpicker.draft.v1';
+const SEARCH_KEY = 'foodpicker.search.v1';
 const HISTORY_KEY = 'foodpicker.history.v1';
 export const HISTORY_LIMIT = 10;
 
@@ -29,6 +31,29 @@ export function loadStoredList() {
 }
 export const saveList = (list) => write(LIST_KEY, JSON.stringify(list));
 export const clearStoredList = () => write(LIST_KEY, null);
+
+/** The list being built. Unlike a FoodList it may still be empty. */
+export function loadDraft() {
+  try {
+    const draft = JSON.parse(read(DRAFT_KEY) ?? 'null');
+    const items = draft?.items?.length ? parseFoodList(draft).data?.items : [];
+    return { name: typeof draft?.name === 'string' ? draft.name : '', items: items ?? [] };
+  } catch {
+    return { name: '', items: [] };
+  }
+}
+export const saveDraft = ({ name, items }) => write(DRAFT_KEY, JSON.stringify({ version: 1, name, items }));
+
+/** The last area and range used for "Find nearby". An empty area means the current location. */
+export function loadSearch() {
+  try {
+    const { area, miles } = JSON.parse(read(SEARCH_KEY) ?? '{}');
+    return { area: typeof area === 'string' ? area : '', miles };
+  } catch {
+    return { area: '' };
+  }
+}
+export const saveSearch = (search) => write(SEARCH_KEY, JSON.stringify(search));
 
 /** @returns {import('./constants').HistoryEntry[]} */
 export function loadHistory() {

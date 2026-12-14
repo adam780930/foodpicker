@@ -11,6 +11,12 @@
  * @property {boolean} [fastFood]
  * @property {1|2|3} [price]
  * @property {string[]} [tags]
+ * @property {Hours[]} [hours]     missing = unknown, never treated as closed
+ *
+ * @typedef {Object} Hours
+ * @property {Day} day             day the period starts
+ * @property {string} open         'HH:MM', 24-hour clock
+ * @property {string} close        'HH:MM'; earlier than `open` = past midnight, equal = 24 hours
  *
  * @typedef {Object} FoodList
  * @property {1} version
@@ -23,6 +29,7 @@
  * @property {boolean} includeFastFood
  * @property {string[]} [cuisines]   empty/missing = any cuisine
  * @property {1|2|3} [maxPrice]      missing = any price; items without a price always pass
+ * @property {Date} [openAt]         leave out places known to be closed at this time
  *
  * @typedef {Object} HistoryEntry
  * @property {string} id

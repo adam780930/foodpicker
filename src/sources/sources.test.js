@@ -85,6 +85,7 @@ describe('Places mapping', () => {
       cuisine: 'Vietnamese Restaurant',
       meals: ['lunch', 'dinner'],
       days: ['mon'],
+      hours: [{ day: 'mon', open: '11:00', close: '21:00' }],
       fastFood: false,
       price: 2,
       tags: ['Vietnamese Restaurant'],
@@ -108,10 +109,25 @@ describe('createNearbySource', () => {
 
   it('passes location to the proxy and returns a valid list', async () => {
     const fetchFn = vi.fn().mockResolvedValue(resp({ places }));
-    const list = await createNearbySource({ proxyUrl: '/api/places', getPosition, fetchFn, radius: 800 }).load();
-    expect(fetchFn.mock.calls[0][0]).toBe('/api/places?lat=25.03&lng=121.56&radius=800');
+    const list = await createNearbySource({ proxyUrl: '/api/places', getPosition, fetchFn, miles: 10 }).load();
+    expect(fetchFn.mock.calls[0][0]).toBe('/api/places?lat=25.03&lng=121.56&radius=16093');
     expect(list.items.map((i) => i.id)).toEqual(['p1']);
     expect(list.name).toBe('Nearby restaurants');
+  });
+
+  it('searches a typed area without asking for the device location', async () => {
+    const area = { lat: 1, lng: 2, label: 'Main St, Springfield' };
+    const fetchFn = vi.fn().mockResolvedValueOnce(resp({ area })).mockResolvedValueOnce(resp({ places }));
+    const locate = vi.fn();
+    const list = await createNearbySource({ area: ' main st ', miles: 20, getPosition: locate, fetchFn }).load();
+    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual(['/api/places?q=main+st', '/api/places?lat=1&lng=2&radius=32187']);
+    expect(list.name).toBe('Within 20 mi of Main St, Springfield');
+    expect(locate).not.toHaveBeenCalled();
+  });
+
+  it('says when an area cannot be found', async () => {
+    const fetchFn = vi.fn().mockResolvedValue(resp({ area: null }));
+    await expect(createNearbySource({ area: 'nowhere', fetchFn }).load()).rejects.toThrow(/Couldn't find "nowhere"/);
   });
 
   it('reports proxy failures, empty results and location errors', async () => {

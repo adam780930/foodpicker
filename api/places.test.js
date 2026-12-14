@@ -17,8 +17,29 @@ describe('parseQuery', () => {
 
   it('clamps and defaults the radius', () => {
     expect(parseQuery({ lat: '25', lng: '121' }).radius).toBe(1500);
-    expect(parseQuery({ lat: '25', lng: '121', radius: '999999' }).radius).toBe(5000);
+    expect(parseQuery({ lat: '25', lng: '121', radius: '999999' }).radius).toBe(50000);
     expect(parseQuery({ lat: '25', lng: '121', radius: '1' }).radius).toBe(100);
+  });
+});
+
+describe('area lookup', () => {
+  const run = async (places) => {
+    const fetchFn = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ places }) });
+    const res = mockRes();
+    await createHandler({ fetchFn, getKey: () => 'k' })({ method: 'GET', query: { q: ' Taipei 101 ' } }, res);
+    return { res, fetchFn };
+  };
+
+  it('turns text into coordinates', async () => {
+    const { res, fetchFn } = await run([{ location: { latitude: 25, longitude: 121 }, formattedAddress: 'Xinyi' }]);
+    expect(res.body).toEqual({ area: { lat: 25, lng: 121, label: 'Xinyi' } });
+    expect(fetchFn.mock.calls[0][0]).toBe('https://places.googleapis.com/v1/places:searchText');
+    expect(JSON.parse(fetchFn.mock.calls[0][1].body).textQuery).toBe('Taipei 101');
+  });
+
+  it('returns a null area when nothing matches, and rejects empty text', async () => {
+    expect((await run(undefined)).res.body).toEqual({ area: null });
+    expect(parseQuery({ q: '  ' }).error).toBeDefined();
   });
 });
 

@@ -4,3 +4,9 @@ dist
 .DS_Store
 .env
 .env.local
+
+# Test screenshots and recordings (local only)
+test-artifacts/
+
+# Private ideas backlog (local only)
+IDEAS.md

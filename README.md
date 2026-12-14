@@ -17,9 +17,13 @@ The app starts with `data/restaurants.sample.json`. Replace it from the UI:
 |---|---|
 | **JSON file** | "Import JSON". Checked against the schema (PRD §6); errors list the exact field. Max 1 MB / 1000 items. |
 | **Remote URL / database** | "Load URL" accepts any http(s) endpoint that returns the same JSON (a Supabase REST view, a Firebase function, your own API). It must allow CORS. |
-| **Nearby restaurants** | "Find nearby" uses your location and the Google Places proxy below. |
+| **Nearby restaurants** | "Find nearby" searches 5, 10, 15 or 20 miles around an address or place you type, or your location if blank. Uses the Google Places proxy below. |
 
 The active list is remembered in `localStorage`. "Export JSON" downloads it, and "Reset to sample" restores the bundled list.
+
+**Open now only** appears when the list has opening hours (nearby results, or an `hours` field as in PRD §6). It applies to today's current meal, skips places closing within 30 minutes, keeps places with unknown hours, and uses your device's time zone. Holiday hours are not considered.
+
+**Build a list** is a separate tab for adding restaurants by hand and exporting them as JSON. To pick from that list, import the exported file.
 
 ## Nearby search setup (Google Places)
 
@@ -30,6 +34,7 @@ The Google API key must never be in the browser, so the app calls a small server
 3. Locally, run `vercel dev` instead of `npm run dev` so `/api/places` exists. Or set `VITE_PLACES_PROXY_URL` (see `.env.example`) to a deployed proxy.
 
 Notes:
+- Typing an area adds one Places Text Search request (same API and key) before the nearby search. A search returns at most 20 places.
 - Requesting opening hours puts the call in a higher Places pricing tier. Remove `places.regularOpeningHours` from `FIELD_MASK` in `api/places.js` to avoid that (nearby places then count as open for every meal and day).
 - Meals and days are inferred from opening hours (breakfast 06:00–10:30, lunch 10:30–16:00, dinner 16:00–22:00, at least 30 min of overlap). Because a list item has separate `meals` and `days`, this is an approximation.
 - "Fast food" comes from Google's `fast_food_restaurant` type.

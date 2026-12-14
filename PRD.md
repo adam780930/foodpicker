@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | v0.2: M1–M4 implemented (see §10) |
-| **Last updated** | 2026-12-11 |
+| **Status** | v0.4: M1–M6 implemented (see §10) |
+| **Last updated** | 2026-12-13 |
 | **Replaces** | [DinnerRNG](https://project.adamtsaidev.com/DinnerRNG/index.html) (vanilla HTML/JS, marked WIP) |
 | **Stack** | React + JavaScript (JSDoc for types) + Vite + Tailwind CSS |
 
@@ -89,8 +89,26 @@ Every candidate has the same chance of being picked. (Weighted picks are P2.)
 - **FR-15** A short "spin" or shuffle animation before the result appears. It is skipped when the user has `prefers-reduced-motion` set.
 - **FR-16** **Export JSON**: download the active list, so users can edit it and import it again.
 
-### 5.5 Future (P2)
-- **FR-17** In-app list editor: add, edit and delete items without editing JSON by hand.
+### 5.5 Open now (P1)
+- **FR-22** When the list has opening hours, an **Open now only** toggle (on by default) leaves out places known to be closed. It is hidden when no item has hours.
+  - It applies only when the selected day is today and the selected meal is the current one.
+  - A place that closes within 30 minutes counts as closed.
+  - A place with no hours is never excluded.
+  - If this leaves nothing, the empty state says so and names the toggle.
+  - Assumption: hours are in the device's time zone. Holiday and special hours are not considered.
+
+### 5.6 List builder (P1)
+- **FR-17** A **Build a list** tab, separate from the picker, to add, edit and remove restaurants and **export** them as a §6 JSON file.
+  - Name and at least one meal and day are required. Cuisine, price, fast food, tags and one set of opening hours are optional.
+  - The unfinished list is saved in `localStorage`. It does not change the picker's active list.
+
+### 5.7 Search area and range (P1)
+- **FR-23** **Find nearby** searches around a typed address or place name, or the current location if left blank.
+  - The range is 5 (default), 10, 15 or 20 miles, in a straight line.
+  - The loaded list is named after the matched address, so a wrong match is visible. An area that can't be found shows an error and keeps the current list.
+  - The last area and range are remembered. A search returns at most 20 places.
+
+### 5.8 Future (P2)
 - **FR-18** Weekly planner: generate a pick for every day and meal at once.
 - **FR-19** **Database source** (for example Supabase or Firebase) to sync lists across devices.
 - **FR-20** **Google Maps source**: use the user's location and the Places API (Nearby Search) to build a temporary list. Places API types map to `cuisine`, `price_level` maps to `price`, and opening hours map to `days`. The API key must go through a serverless proxy, never into the client bundle.
@@ -113,7 +131,10 @@ Every candidate has the same chance of being picked. (Weighted picks are P2.)
       "days": ["tue", "wed", "thu", "fri", "sat", "sun"], // optional, sun..sat, missing = every day
       "fastFood": false,                        // optional, defaults to false
       "price": 2,                               // optional, 1 | 2 | 3
-      "tags": ["noodle soup", "banh mi"]        // optional
+      "tags": ["noodle soup", "banh mi"],       // optional
+      "hours": [                                // optional, 24-hour "HH:MM"; missing = unknown
+        { "day": "tue", "open": "11:00", "close": "21:00" } // close < open = past midnight, equal = 24h
+      ]
     }
   ]
 }
@@ -139,6 +160,7 @@ The shapes below are documented as JSDoc `@typedef`s in `src/domain/constants.js
  * @property {boolean} [fastFood]
  * @property {1|2|3} [price]
  * @property {string[]} [tags]
+ * @property {{day: Day, open: string, close: string}[]} [hours]
  *
  * @typedef {Object} FoodList
  * @property {1} version
@@ -196,6 +218,16 @@ data/
 - [ ] Layout works from 360 px wide up to desktop.
 - [ ] Unit test coverage of `src/domain` is at least 90%, and `npm test` passes in CI.
 
+### Open now and list builder
+- [ ] With **Open now only** applied, no pick is a place known to be closed or closing within 30 minutes.
+- [ ] Items without hours still appear, and turning the toggle off restores the previous results.
+- [ ] A restaurant can be added, edited and removed without touching JSON, and the list survives a reload.
+- [ ] The exported file passes import validation.
+
+### Search area and range
+- [ ] A typed area is searched without asking for location permission.
+- [ ] Results are within the chosen 5, 10, 15 or 20 miles of the chosen point.
+
 ## 9. Success metrics
 
 This is a personal or portfolio project, so success is qualitative:
@@ -211,10 +243,12 @@ This is a personal or portfolio project, so success is qualitative:
 | **M2: Your data** | JSON import/validation, localStorage persistence, reset, export | Done |
 | **M3: Polish** | History, avoid repeats, cuisine/price filters, animation | Done |
 | **M4: Sources** | Remote URL ("database") source, Google Maps source via serverless proxy | Built and unit-tested with mocks; **not yet run against the live Google API** |
+| **M5: Open now and list builder** | Open-now filter (FR-22), list builder (FR-17) | Done |
+| **M6: Area search** | Search area and range (FR-23) | Built and unit-tested with mocks; **not yet run against the live Google API** |
 
 Deviations from the plan above:
 - FR-19 ("database source") was built as a generic **remote URL source**: any REST endpoint that returns the §6 JSON works, including Supabase or Firebase endpoints. There is no vendor SDK or login.
-- FR-12 to FR-16 (P1) are all in. FR-17 (list editor), FR-18 (weekly planner) and FR-21 (weighted picks) are still not built.
+- FR-12 to FR-16 (P1) are all in. FR-18 (weekly planner) and FR-21 (weighted picks) are still not built.
 - Nearby results approximate `meals` and `days` from Google opening hours (see README).
 
 ## 11. Open questions

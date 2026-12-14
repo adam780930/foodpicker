@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import { loadSearch, saveSearch } from '../domain/storage';
+import { RANGE_MILES } from '../sources/nearbySource';
 
 const btn =
   'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200';
@@ -7,13 +9,22 @@ const btn =
  * Shows the active list and lets the user swap it: file import, remote URL, nearby search, export, reset.
  * @param {{
  *   list: import('../domain/constants').FoodList, isSample: boolean, loading: boolean, errors: string[],
- *   onFile: (file: File) => void, onUrl: (url: string) => void, onNearby: () => void,
+ *   onFile: (file: File) => void, onUrl: (url: string) => void, onNearby: (search: { area: string, miles: number }) => void,
  *   onExport: () => void, onReset: () => void,
  * }} props
  */
 export default function ListPanel({ list, isSample, loading, errors, onFile, onUrl, onNearby, onExport, onReset }) {
   const fileRef = useRef(null);
   const [url, setUrl] = useState('');
+  const [search, setSearch] = useState(() => {
+    const { area, miles } = loadSearch();
+    return { area, miles: RANGE_MILES.includes(miles) ? miles : RANGE_MILES[0] };
+  });
+  const updateSearch = (change) => {
+    const next = { ...search, ...change };
+    setSearch(next);
+    saveSearch(next);
+  };
 
   return (
     <section aria-label="Food list" className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-800/60">
@@ -31,13 +42,46 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
         <button type="button" className={btn} disabled={loading} onClick={onExport}>
           Export JSON
         </button>
-        <button type="button" className={btn} disabled={loading} onClick={onNearby}>
-          Find nearby
-        </button>
         <button type="button" className={btn} disabled={loading || isSample} onClick={onReset}>
           Reset to sample
         </button>
       </div>
+
+      <form
+        aria-label="Restaurant search"
+        className="flex flex-col gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onNearby(search);
+        }}
+      >
+        <input
+          type="text"
+          value={search.area}
+          maxLength={200}
+          onChange={(e) => updateSearch({ area: e.target.value })}
+          placeholder="Address or place (blank = my location)"
+          aria-label="Search area"
+          className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
+        />
+        <div className="flex gap-2">
+          <select
+            value={search.miles}
+            onChange={(e) => updateSearch({ miles: Number(e.target.value) })}
+            aria-label="Search range"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
+          >
+            {RANGE_MILES.map((m) => (
+              <option key={m} value={m}>
+                Within {m} miles
+              </option>
+            ))}
+          </select>
+          <button type="submit" className={`${btn} flex-1`} disabled={loading}>
+            Find nearby
+          </button>
+        </div>
+      </form>
 
       <input
         ref={fileRef}

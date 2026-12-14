@@ -5,6 +5,9 @@ export const MAX_ITEMS = 1000;
 export const MAX_BYTES = 1_000_000;
 const MAX_SHOWN_ERRORS = 5;
 
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'expected a time like 09:30');
+const hoursSchema = z.object({ day: z.enum(DAYS), open: time, close: time });
+
 const optionSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -14,6 +17,7 @@ const optionSchema = z.object({
   fastFood: z.boolean().optional(),
   price: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   tags: z.array(z.string()).optional(),
+  hours: z.array(hoursSchema).optional(),
 });
 
 // Unknown fields are stripped, so older app versions can read newer files.
