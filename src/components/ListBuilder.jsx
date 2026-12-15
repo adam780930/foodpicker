@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { EMPTY_FORM, formError, formToItem, itemToForm } from '../domain/builder';
 import { DAYS, MEALS } from '../domain/constants';
 import { downloadList, listToJson } from '../domain/exportList';
+import { mapsUrl } from '../domain/maps';
 import { MAX_ITEMS, parseFoodList } from '../domain/schema';
 import { loadDraft, saveDraft } from '../domain/storage';
+import PlaceLink from './PlaceLink';
 
 const btn =
   'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200';
@@ -158,7 +160,9 @@ export default function ListBuilder() {
             {draft.items.map((item) => (
               <li key={item.id} className="flex items-center gap-2 py-2">
                 <span className="min-w-0 flex-1 break-words">
-                  <span className="font-medium">{item.name}</span>
+                  <span className="font-medium">
+                    <PlaceLink href={mapsUrl(item)}>{item.name}</PlaceLink>
+                  </span>
                   <span className="block text-slate-500 dark:text-stone-400">{item.meals.join(', ')}</span>
                 </span>
                 <button

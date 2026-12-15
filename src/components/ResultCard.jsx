@@ -1,3 +1,6 @@
+import { mapsUrl } from '../domain/maps';
+import PlaceLink from './PlaceLink';
+
 const dollars = (n) => (n ? '$'.repeat(n) : null);
 
 /**
@@ -5,9 +8,10 @@ const dollars = (n) => (n ? '$'.repeat(n) : null);
  *   result: import('../domain/constants').FoodOption | null,
  *   attempted: boolean,   // true once the user has pressed Pick at least once
  *   spinName?: string,    // shown while the shuffle animation runs
+ *   origin?: import('../domain/constants').FoodList['origin'], // where directions start; blank = the user's location
  * }} props
  */
-export default function ResultCard({ result, attempted, spinName }) {
+export default function ResultCard({ result, attempted, spinName, origin }) {
   return (
     <section
       aria-label="Result"
@@ -20,7 +24,9 @@ export default function ResultCard({ result, attempted, spinName }) {
         <p aria-hidden="true" className="mt-2 text-3xl font-bold text-slate-400">{spinName}</p>
       ) : result ? (
         <div className="mt-2">
-          <p className="text-3xl font-bold text-slate-900 dark:text-white">{result.name}</p>
+          <p className="text-3xl font-bold text-slate-900 dark:text-white">
+            <PlaceLink href={mapsUrl(result, origin)}>{result.name}</PlaceLink>
+          </p>
           <p className="mt-1 text-slate-600 dark:text-stone-300">
             {[result.cuisine, dollars(result.price), result.fastFood ? 'Fast food' : null].filter(Boolean).join(' · ')}
           </p>

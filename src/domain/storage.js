@@ -45,11 +45,11 @@ export function loadDraft() {
 }
 export const saveDraft = ({ name, items }) => write(DRAFT_KEY, JSON.stringify({ version: 1, name, items }));
 
-/** The last area and range used for "Find nearby". An empty area means the current location. */
+/** The last area, range and result limit used for "Find nearby". An empty area means the current location. */
 export function loadSearch() {
   try {
-    const { area, miles } = JSON.parse(read(SEARCH_KEY) ?? '{}');
-    return { area: typeof area === 'string' ? area : '', miles };
+    const { area, miles, limit } = JSON.parse(read(SEARCH_KEY) ?? '{}');
+    return { area: typeof area === 'string' ? area : '', miles, limit };
   } catch {
     return { area: '' };
   }

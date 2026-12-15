@@ -64,21 +64,31 @@ describe('search area and range', () => {
     const reply = (body) => ({ ok: true, json: async () => body });
     const fetchFn = vi
       .fn()
-      .mockResolvedValueOnce(reply({ area: { lat: 1, lng: 2, label: 'Downtown' } }))
+      .mockResolvedValueOnce(reply({ area: { lat: 1, lng: 2, label: 'Downtown', placeId: 'areaId' } }))
       .mockResolvedValueOnce(reply({ places: [{ id: 'p', displayName: { text: 'One' } }] }));
     vi.stubGlobal('fetch', fetchFn);
     const user = userEvent.setup();
     const view = render(<App />);
     await user.type(screen.getByLabelText('Search area'), 'downtown');
     await user.selectOptions(screen.getByLabelText('Search range'), '15');
+    await user.selectOptions(screen.getByLabelText('Maximum results'), '40');
     await user.click(screen.getByRole('button', { name: 'Find nearby' }));
     expect(await screen.findByText('Within 15 mi of Downtown')).toBeInTheDocument();
-    expect(fetchFn.mock.calls[1][0]).toContain('radius=24140');
+    expect(fetchFn.mock.calls[1][0]).toContain('radius=24140&max=40');
+
+    // Directions start at the typed address, not the device location.
+    await user.click(screen.getByRole('button', { name: 'Pick for me' }));
+    const link = await within(screen.getByRole('region', { name: 'Result' })).findByRole('link', { name: 'One' });
+    const params = new URL(link.href).searchParams;
+    expect(params.get('origin')).toBe('Downtown');
+    expect(params.get('origin_place_id')).toBe('areaId');
+    expect(params.get('destination_place_id')).toBe('p');
 
     view.unmount();
     render(<App />);
     expect(screen.getByLabelText('Search area')).toHaveValue('downtown');
     expect(screen.getByLabelText('Search range')).toHaveValue('15');
+    expect(screen.getByLabelText('Maximum results')).toHaveValue('40');
     vi.unstubAllGlobals();
   });
 });

@@ -81,6 +81,7 @@ describe('Places mapping', () => {
     };
     expect(mapPlace(place)).toEqual({
       id: 'p1',
+      placeId: 'p1',
       name: 'Pho Place',
       cuisine: 'Vietnamese Restaurant',
       meals: ['lunch', 'dinner'],
@@ -110,9 +111,16 @@ describe('createNearbySource', () => {
   it('passes location to the proxy and returns a valid list', async () => {
     const fetchFn = vi.fn().mockResolvedValue(resp({ places }));
     const list = await createNearbySource({ proxyUrl: '/api/places', getPosition, fetchFn, miles: 10 }).load();
-    expect(fetchFn.mock.calls[0][0]).toBe('/api/places?lat=25.03&lng=121.56&radius=16093');
+    expect(fetchFn.mock.calls[0][0]).toBe('/api/places?lat=25.03&lng=121.56&radius=16093&max=20');
     expect(list.items.map((i) => i.id)).toEqual(['p1']);
     expect(list.name).toBe('Nearby restaurants');
+    expect(list.origin).toBeUndefined(); // the device location is never stored
+  });
+
+  it('asks the proxy for the chosen number of results', async () => {
+    const fetchFn = vi.fn().mockResolvedValue(resp({ places }));
+    await createNearbySource({ getPosition, fetchFn, limit: 60 }).load();
+    expect(fetchFn.mock.calls[0][0]).toContain('max=60');
   });
 
   it('searches a typed area without asking for the device location', async () => {
@@ -120,8 +128,9 @@ describe('createNearbySource', () => {
     const fetchFn = vi.fn().mockResolvedValueOnce(resp({ area })).mockResolvedValueOnce(resp({ places }));
     const locate = vi.fn();
     const list = await createNearbySource({ area: ' main st ', miles: 20, getPosition: locate, fetchFn }).load();
-    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual(['/api/places?q=main+st', '/api/places?lat=1&lng=2&radius=32187']);
+    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual(['/api/places?q=main+st', '/api/places?lat=1&lng=2&radius=32187&max=20']);
     expect(list.name).toBe('Within 20 mi of Main St, Springfield');
+    expect(list.origin).toEqual({ lat: 1, lng: 2, label: 'Main St, Springfield' }); // a typed area is the directions origin
     expect(locate).not.toHaveBeenCalled();
   });
 

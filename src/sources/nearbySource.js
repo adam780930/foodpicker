@@ -3,6 +3,7 @@ import { SourceError } from './errors';
 import { mapPlace } from './places';
 
 export const RANGE_MILES = [5, 10, 15, 20];
+export const RESULT_LIMITS = [20, 40, 60];
 export const milesToMeters = (miles) => Math.round(miles * 1609.344);
 
 export const DEFAULT_PROXY_URL = import.meta.env?.VITE_PLACES_PROXY_URL || '/api/places';
@@ -22,12 +23,13 @@ function browserPosition() {
 /**
  * Restaurants around the current location, or around `area` if given, via a serverless proxy
  * (the Google API key never reaches the browser).
- * @param {{ proxyUrl?: string, miles?: number, area?: string, getPosition?: () => Promise<{lat:number,lng:number}>, fetchFn?: typeof fetch }} [options]
+ * @param {{ proxyUrl?: string, miles?: number, limit?: number, area?: string, getPosition?: () => Promise<{lat:number,lng:number}>, fetchFn?: typeof fetch }} [options]
  * @returns {import('../domain/constants').FoodSource}
  */
 export function createNearbySource({
   proxyUrl = DEFAULT_PROXY_URL,
   miles = RANGE_MILES[0],
+  limit = RESULT_LIMITS[0],
   area = '',
   getPosition = browserPosition,
   fetchFn = (...a) => fetch(...a),
@@ -65,13 +67,17 @@ export function createNearbySource({
         lat: String(center.lat),
         lng: String(center.lng),
         radius: String(milesToMeters(miles)),
+        max: String(limit),
       });
 
       const items = (body.places ?? []).map(mapPlace).filter(Boolean);
       if (items.length === 0) throw new SourceError(`No restaurants found within ${miles} miles`);
       // Name the matched address, so a wrong match is easy to spot.
       const name = text ? `Within ${miles} mi of ${center.label}` : 'Nearby restaurants';
-      const parsed = parseFoodList({ version: 1, name, items });
+      // Only a typed area becomes the directions origin. With no origin Google starts from the user's own
+      // location, so their coordinates are never saved or exported.
+      const origin = text ? { lat: center.lat, lng: center.lng, label: center.label, placeId: center.placeId } : undefined;
+      const parsed = parseFoodList({ version: 1, name, origin, items });
       if (!parsed.ok) throw new SourceError(parsed.errors);
       return parsed.data;
     },

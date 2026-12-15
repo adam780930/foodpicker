@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { loadSearch, saveSearch } from '../domain/storage';
-import { RANGE_MILES } from '../sources/nearbySource';
+import { RANGE_MILES, RESULT_LIMITS } from '../sources/nearbySource';
 import ListModal from './ListModal';
 
 const btn =
@@ -10,7 +10,7 @@ const btn =
  * Shows the active list and lets the user swap it: file import, remote URL, nearby search, export, reset.
  * @param {{
  *   list: import('../domain/constants').FoodList, isSample: boolean, loading: boolean, errors: string[],
- *   onFile: (file: File) => void, onUrl: (url: string) => void, onNearby: (search: { area: string, miles: number }) => void,
+ *   onFile: (file: File) => void, onUrl: (url: string) => void, onNearby: (search: { area: string, miles: number, limit: number }) => void,
  *   onExport: () => void, onReset: () => void,
  * }} props
  */
@@ -19,8 +19,12 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
   const [showItems, setShowItems] = useState(false);
   const [url, setUrl] = useState('');
   const [search, setSearch] = useState(() => {
-    const { area, miles } = loadSearch();
-    return { area, miles: RANGE_MILES.includes(miles) ? miles : RANGE_MILES[0] };
+    const { area, miles, limit } = loadSearch();
+    return {
+      area,
+      miles: RANGE_MILES.includes(miles) ? miles : RANGE_MILES[0],
+      limit: RESULT_LIMITS.includes(limit) ? limit : RESULT_LIMITS[0],
+    };
   });
   const updateSearch = (change) => {
     const next = { ...search, ...change };
@@ -74,7 +78,7 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
           aria-label="Search area"
           className="min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-stone-600 dark:bg-stone-900"
         />
-        <div className="flex gap-2">
+        <div className="flex gap-2 [&>select]:min-w-0 [&>select]:flex-1">
           <select
             value={search.miles}
             onChange={(e) => updateSearch({ miles: Number(e.target.value) })}
@@ -87,10 +91,22 @@ export default function ListPanel({ list, isSample, loading, errors, onFile, onU
               </option>
             ))}
           </select>
-          <button type="submit" className={`${btn} flex-1`} disabled={loading}>
-            Find nearby
-          </button>
+          <select
+            value={search.limit}
+            onChange={(e) => updateSearch({ limit: Number(e.target.value) })}
+            aria-label="Maximum results"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-stone-600 dark:bg-stone-900"
+          >
+            {RESULT_LIMITS.map((n) => (
+              <option key={n} value={n}>
+                Up to {n} results
+              </option>
+            ))}
+          </select>
         </div>
+        <button type="submit" className={btn} disabled={loading}>
+          Find nearby
+        </button>
       </form>
 
       <input

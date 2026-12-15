@@ -18,6 +18,15 @@ const optionSchema = z.object({
   price: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   tags: z.array(z.string()).optional(),
   hours: z.array(hoursSchema).optional(),
+  placeId: z.string().min(1).optional(), // Google place id, for exact map links
+});
+
+// Where a typed-area search was centred, so map links can start there.
+const originSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  label: z.string().optional(), // the matched address, shown as the start point in Google Maps
+  placeId: z.string().optional(),
 });
 
 // Unknown fields are stripped, so older app versions can read newer files.
@@ -25,6 +34,7 @@ export const foodListSchema = z
   .object({
     version: z.literal(1),
     name: z.string().optional(),
+    origin: originSchema.optional(),
     items: z.array(optionSchema).min(1).max(MAX_ITEMS),
   })
   .superRefine((list, ctx) => {

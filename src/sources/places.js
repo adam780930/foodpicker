@@ -93,6 +93,7 @@ export function mapPlace(place) {
   const types = place.types ?? [];
   const option = {
     id: place.id,
+    placeId: place.id,
     name,
     meals,
     fastFood: types.includes('fast_food_restaurant'),

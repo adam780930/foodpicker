@@ -178,3 +178,30 @@ describe('spin animation', () => {
     expect(screen.getByRole('button', { name: 'Re-roll' })).toBeEnabled();
   });
 });
+
+describe('restaurant links', () => {
+  const origin = { lat: 40.75, lng: -73.98, label: 'Times Sq, New York', placeId: 'areaId' };
+  const list = { version: 1, name: 'Nearby', origin, items: [{ id: 'p', placeId: 'ChIJabc', name: 'Alpha', meals: ['breakfast', 'lunch', 'dinner'] }] };
+
+  it('opens Google Maps directions from the search origin in a new tab, in the result, history and list', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.upload(screen.getByLabelText('Import JSON file'), jsonFile(list));
+    await screen.findByText('Nearby');
+    await user.click(screen.getByRole('button', { name: 'Pick for me' }));
+
+    const check = (link) => {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+      const params = new URL(link.href).searchParams;
+      expect(params.get('destination')).toBe('Alpha');
+      expect(params.get('destination_place_id')).toBe('ChIJabc');
+      expect(params.get('origin')).toBe('Times Sq, New York');
+    };
+    check(await resultRegion().findByRole('link', { name: 'Alpha' }));
+    check(within(screen.getByRole('region', { name: 'Recent picks' })).getByRole('link', { name: 'Alpha' }));
+
+    await user.click(screen.getByRole('button', { name: 'Nearby' }));
+    check(within(screen.getByRole('dialog', { name: 'Nearby' })).getByRole('link', { name: 'Alpha' }));
+  });
+});

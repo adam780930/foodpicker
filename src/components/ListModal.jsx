@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { LuDownload, LuX } from 'react-icons/lu';
 import { DAYS } from '../domain/constants';
 import { downloadList } from '../domain/exportList';
+import { mapsUrl } from '../domain/maps';
+import PlaceLink from './PlaceLink';
 
 const capitalize = (s) => s[0].toUpperCase() + s.slice(1);
 const dayText = (days) =>
@@ -54,7 +56,9 @@ export default function ListModal({ list, onClose }) {
         <ul className="divide-y divide-slate-200 overflow-y-auto overscroll-contain px-4 text-sm dark:divide-stone-700">
           {list.items.map((item) => (
             <li key={item.id} className="py-3">
-              <p className="font-medium">{item.name}</p>
+              <p className="font-medium">
+                <PlaceLink href={mapsUrl(item, list.origin)}>{item.name}</PlaceLink>
+              </p>
               <p className="text-slate-600 dark:text-stone-300">
                 {[item.cuisine, item.price && '$'.repeat(item.price), item.fastFood && 'Fast food']
                   .filter(Boolean)

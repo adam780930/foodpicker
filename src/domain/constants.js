@@ -12,6 +12,7 @@
  * @property {1|2|3} [price]
  * @property {string[]} [tags]
  * @property {Hours[]} [hours]     missing = unknown, never treated as closed
+ * @property {string} [placeId]    Google place id (nearby results)
  *
  * @typedef {Object} Hours
  * @property {Day} day             day the period starts
@@ -21,6 +22,7 @@
  * @typedef {Object} FoodList
  * @property {1} version
  * @property {string} [name]
+ * @property {{ lat: number, lng: number, label?: string, placeId?: string }} [origin]   centre of a typed-area search; map links start here
  * @property {FoodOption[]} items
  *
  * @typedef {Object} Filters
@@ -36,6 +38,7 @@
  * @property {string} name
  * @property {Day} day
  * @property {Meal} meal
+ * @property {string} [mapUrl]       Google Maps directions link, as it was when picked
  * @property {number} at             epoch ms
  *
  * Every data source (sample, file, remote URL, nearby) implements this shape:

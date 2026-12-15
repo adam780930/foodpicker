@@ -1,3 +1,4 @@
+import { isMapsUrl, mapsUrl } from './maps';
 import sample from '../../data/restaurants.sample.json';
 import { filterOptions } from './filter';
 import { pickPreferred, pickRandom } from './pick';
@@ -127,5 +128,31 @@ describe('pickPreferred', () => {
 
   it('returns null for no candidates', () => {
     expect(pickPreferred([], () => 0)).toBeNull();
+  });
+});
+
+describe('mapsUrl', () => {
+  it('links to directions for a place, from the search origin when there is one', () => {
+    const url = new URL(mapsUrl({ name: "Joe's Pizza", placeId: 'ChIJabc' }, { lat: 40.75, lng: -73.98, label: 'Times Sq, New York', placeId: 'areaId' }));
+    expect(url.origin + url.pathname).toBe('https://www.google.com/maps/dir/');
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      api: '1',
+      destination: "Joe's Pizza",
+      destination_place_id: 'ChIJabc',
+      origin: 'Times Sq, New York',
+      origin_place_id: 'areaId',
+    });
+    expect(new URL(mapsUrl({ name: 'A' }, { lat: 40.75, lng: -73.98 })).searchParams.get('origin')).toBe('40.75,-73.98');
+  });
+
+  it('leaves out the origin and place id when unknown, so Google starts from the user', () => {
+    const params = new URL(mapsUrl({ name: 'Home cooking' })).searchParams;
+    expect(Object.fromEntries(params)).toEqual({ api: '1', destination: 'Home cooking' });
+  });
+
+  it('only trusts stored Google Maps links', () => {
+    expect(isMapsUrl(mapsUrl({ name: 'A' }))).toBe(true);
+    expect(isMapsUrl('javascript:alert(1)')).toBe(false);
+    expect(isMapsUrl(undefined)).toBe(false);
   });
 });

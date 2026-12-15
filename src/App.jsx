@@ -10,6 +10,7 @@ import { dayFromDate, mealFromDate } from './domain/defaults';
 import { downloadList } from './domain/exportList';
 import { filterOptions } from './domain/filter';
 import { CLOSING_SOON_MINUTES } from './domain/hours';
+import { mapsUrl } from './domain/maps';
 import { pickPreferred } from './domain/pick';
 import { useFoodList } from './hooks/useFoodList';
 import { useHistory } from './hooks/useHistory';
@@ -112,7 +113,7 @@ export default function App() {
   function commit(option) {
     setResult(option);
     setAttempted(true);
-    addHistory({ id: option.id, name: option.name, day, meal, at: Date.now() });
+    addHistory({ id: option.id, name: option.name, day, meal, mapUrl: mapsUrl(option, list.origin), at: Date.now() });
   }
 
   function pick() {
@@ -262,7 +263,7 @@ export default function App() {
             </p>
           )}
 
-          <ResultCard result={result} attempted={attempted} spinName={spin?.name} />
+          <ResultCard result={result} attempted={attempted} spinName={spin?.name} origin={list.origin} />
 
           <HistoryList history={history} onClear={clearHistory} />
 
