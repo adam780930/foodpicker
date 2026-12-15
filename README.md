@@ -35,11 +35,11 @@ The Google API key must never be in the browser, so the app calls a small server
 
 1. Enable **Places API (New)** in Google Cloud and create an API key. Restrict it to that API.
 2. Deploy to Vercel (it picks up `api/` automatically) and set the env var `GOOGLE_MAPS_API_KEY`.
-3. Locally, copy the template and add your own key (`.env.local` is git-ignored, so the key is never committed):
+3. Locally, copy the template and add your own key (`.env` is git-ignored, so the key is never committed):
    ```
-   cp .env.example .env.local
+   cp .env.example .env
    ```
-   Then edit `.env.local`, uncomment `GOOGLE_MAPS_API_KEY=` and paste your key after it.
+   Then edit `.env`, uncomment `GOOGLE_MAPS_API_KEY=` and paste your key after it.
 4. Run `vercel dev` instead of `npm run dev` so `/api/places` exists. Or set `VITE_PLACES_PROXY_URL` (see `.env.example`) to a deployed proxy.
 
 Notes:

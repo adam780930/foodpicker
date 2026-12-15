@@ -10,3 +10,4 @@ test-artifacts/
 
 # Private ideas backlog (local only)
 IDEAS.md
+.vercel
